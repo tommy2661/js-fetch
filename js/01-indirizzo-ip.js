@@ -12,3 +12,17 @@ const indirizzoIp = 'https://api.ipify.org?format=json';
 */
 
 // # Il tuo codice
+
+const testoIp = document.getElementById('testo-ip');
+testoIp.innerText = 'Cerco il tuo indirizzo...';
+
+fetch(indirizzoIp)
+.then((risposta) => risposta.json())
+.then((dati) => {
+  console.log(dati)
+  testoIp.innerText = `Il tuo indirizzo IP pubblico è ${dati.ip}`
+})
+.catch(() => {
+  testoIp.innerText = 'Non riesco a trovare il tuo indirizzo: sei connesso?'
+});
+
